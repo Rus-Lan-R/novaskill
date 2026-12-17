@@ -165,7 +165,10 @@ byId('minus').addEventListener('click', () => {
 updateLoad();
 
 const dialog = byId('decision');
-byId('recommend').addEventListener('click', () => dialog.showModal());
+byId('recommend').addEventListener('click', () => {
+  dialog.showModal();
+  dialog.querySelector('.decision-body').scrollTop = 0;
+});
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => {
   if (e.target !== dialog) return;

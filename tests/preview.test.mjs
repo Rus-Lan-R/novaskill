@@ -143,6 +143,66 @@ for (const width of [1366, 360]) {
   });
 }
 
+for (const [width, height] of [
+  [360, 740],
+  [320, 568],
+  [1024, 480],
+]) {
+  test(`Recommendation stays readable and actionable at ${width}×${height}`, async (t) => {
+    const page = await open(t, width);
+    await page.setViewportSize({ width, height });
+    await page.click('#recommend');
+    const dialog = page.locator('#decision');
+    // A locator click alone would auto-scroll a clipped button into view.
+    const fullyVisible = async (selector) => {
+      const visible = await page.locator(selector).evaluate(
+        (el) =>
+          new Promise((resolve) => {
+            const observer = new IntersectionObserver(([entry]) => {
+              observer.disconnect();
+              const { x, y, width, height } = entry.boundingClientRect;
+              const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+              resolve(entry.intersectionRatio > 0.999 && el.contains(hit) && !el.disabled);
+            });
+            observer.observe(el);
+          }),
+      );
+      assert.ok(visible, selector + ' is clipped or obstructed');
+    };
+    await fullyVisible('#toStaff');
+    await fullyVisible('.close');
+    await fullyVisible('#decision-title');
+    await fullyVisible('.decision-body');
+    const body = dialog.locator('.decision-body');
+    assert.equal(await body.locator('li').count(), 3);
+    const readable = await body.evaluate((el) => {
+      if (el.scrollTop !== 0 || el.scrollWidth > el.clientWidth + 1) return false;
+      const canScroll = ['auto', 'scroll'].includes(getComputedStyle(el).overflowY);
+      if (el.scrollHeight > el.clientHeight && !canScroll) return false;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const { top, bottom } = el.getBoundingClientRect();
+      const lines = [...range.getClientRects()].filter((r) => r.height > 0);
+      if (!lines.length || lines.some((r) => r.top < top - 1)) return false;
+      el.scrollTo({ top: el.scrollHeight, behavior: 'instant' });
+      range.selectNodeContents(el.querySelector('li:last-child'));
+      const end = [...range.getClientRects()].at(-1)?.bottom;
+      const footer = document.querySelector('#toStaff').getBoundingClientRect();
+      return end > top && end <= Math.min(bottom, footer.top) + 1;
+    });
+    assert.ok(readable, 'All recommendation text must be reachable by scrolling the body');
+    await fullyVisible('.close');
+    await fullyVisible('#toStaff');
+    await page.click('.close');
+    await page.click('#recommend');
+    assert.equal(await body.evaluate((el) => el.scrollTop), 0, 'Reopen at the first step');
+    await page.click('#toStaff');
+    assert.ok(await dialog.isHidden());
+    assert.ok(page.url().endsWith('#staff'));
+    await fullyVisible('#people');
+  });
+}
+
 test('Responsive layout has no horizontal overflow', async (t) => {
   const page = await open(t);
   for (const width of [

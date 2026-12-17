@@ -858,6 +858,11 @@ output {
   font-size: 23px;
   color: #214ade;
 }
+.reserve-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
 .launch {
   padding: 18px 20px;
   margin-top: 20px;
@@ -905,9 +910,17 @@ dialog {
   color: var(--ink);
   width: min(540px, 92%);
   border-radius: 24px;
-  padding: 34px;
+  padding: 30px 32px;
   max-height: 90vh;
   max-height: 90dvh;
+  overflow: hidden;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.decision-body {
+  overflow-y: auto;
   overscroll-behavior: contain;
 }
 dialog::backdrop {
@@ -919,8 +932,10 @@ html:has(dialog[open]) {
 }
 .close {
   position: absolute;
-  right: 14px;
-  top: 14px;
+  right: 12px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   background: #f4f6fb;
@@ -932,7 +947,8 @@ dialog .eyebrow {
 }
 dialog h2 {
   font-size: 29px;
-  margin: 16px 0 12px;
+  line-height: 1.25;
+  margin: 14px 0 12px;
 }
 dialog p,
 li {
@@ -1455,7 +1471,6 @@ dialog .primary:hover {
   }
   .intro {
     margin: 8px 0 14px;
-    max-width: 250px;
     font-size: 13px;
   }
   .simulator {
@@ -1531,16 +1546,50 @@ dialog .primary:hover {
     font-size: 22px;
   }
   dialog {
-    padding: 26px 20px;
+    padding: 22px 18px 18px;
+    border-radius: 20px;
+  }
+  .close {
+    top: 8px;
+    right: 8px;
   }
   dialog h2 {
-    font-size: 23px;
+    font-size: 22px;
+    margin: 14px 0 10px;
   }
-  li {
+  dialog p,
+  dialog li {
+    line-height: 1.5;
+  }
+  dialog li {
     padding-left: 34px;
+    margin-top: 12px;
+  }
+  dialog li:before {
+    width: 26px;
+    height: 26px;
   }
   footer.wrap {
     gap: 6px;
+  }
+}
+@media (max-height: 480px) {
+  dialog {
+    padding-block: 16px;
+  }
+  dialog .eyebrow {
+    display: none;
+  }
+  dialog h2 {
+    margin: 0 36px 14px 0;
+    font-size: 21px;
+  }
+  .close {
+    top: 6px;
+    right: 6px;
+  }
+  dialog .primary {
+    margin-top: 12px;
   }
 }
 @media (max-width: 400px) {

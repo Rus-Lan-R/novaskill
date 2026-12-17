@@ -11,6 +11,7 @@ workbook/links.py
 __pycache__/
 .env*
 *.env
+!/.env.example
 .DS_Store
 *.token
 *.pem

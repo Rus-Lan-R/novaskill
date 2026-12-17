@@ -1,0 +1,14 @@
+FROM node:22-alpine
+ARG BOT_UID=1000
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+    && npm cache clean --force \
+    && mkdir -m 0700 /var/lib/novaskill \
+    && chown "${BOT_UID}:${BOT_UID}" /var/lib/novaskill
+COPY bot/logic.js bot/telegram.mjs bot/sheets.mjs bot/vps.mjs ./bot/
+RUN chmod 0755 bot && chmod 0644 bot/*.js bot/*.mjs
+USER ${BOT_UID}:${BOT_UID}
+RUN node -e "import('./bot/vps.mjs')"
+CMD ["node", "bot/vps.mjs"]

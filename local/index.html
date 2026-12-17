@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Проверка бота · NovaSkill</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="./bot.css" />
+    <script defer src="./bot.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"><img src="/mark.svg" alt="" width="35" height="35" />NovaSkill</a>
+        <a class="back" href="/">← К отчёту</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro-block">
+        <div class="eyebrow"><span></span>Задача 2</div>
+        <h1>Проверка бота</h1>
+        <p class="intro">
+          <a href="https://t.me/iloyouNova8174bot" target="_blank" rel="noopener noreferrer">Открыть бота в Telegram</a>
+          — заявки появятся в Google Таблице на листе «Задача 2».
+          Чат ниже сохраняет адреса только в файле <strong>NovaSkill.xlsx</strong> на этом компьютере.
+        </p>
+      </div>
+      <div class="pair demo">
+        <section class="card chat" aria-labelledby="chat-title">
+          <h2 id="chat-title">Локальный чат</h2>
+          <div id="messages" role="log" aria-label="Сообщения" aria-live="polite" tabindex="0"></div>
+          <form>
+            <input
+              id="text"
+              aria-label="Сообщение боту"
+              autocomplete="off"
+              placeholder="Введите email"
+              inputmode="email"
+              spellcheck="false"
+              autocapitalize="off"
+              maxlength="1024"
+              required
+            />
+            <button class="primary" aria-label="Отправить">
+              <svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Zm8 2L21 3" /></svg>
+            </button>
+          </form>
+        </section>
+        <section class="card sheet" aria-labelledby="sheet-title">
+          <div class="heading">
+            <h2 id="sheet-title">Лист «Задача 2»</h2>
+            <div class="sheet-actions">
+              <button id="refresh" type="button" aria-controls="records">Обновить</button>
+              <a href="/NovaSkill.xlsx" download>Скачать XLSX ↓</a>
+            </div>
+          </div>
+          <div class="rows" tabindex="0" role="region" aria-labelledby="sheet-title">
+            <table id="records" aria-labelledby="sheet-title">
+              <thead>
+                <tr>
+                  <th scope="col">Email</th>
+                  <th scope="col">Получено (МСК)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="state" role="status">Загружаем записи…</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

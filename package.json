@@ -1,0 +1,23 @@
+{
+  "name": "novaskill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интерактивный отчёт об отделе продаж и локальная проверка Telegram-бота",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test bot/bot.test.mjs tests/*.test.mjs",
+    "bot": "node bot/poll.mjs",
+    "bot:vps": "node bot/vps.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1",
+    "prettier": "3.10.3"
+  },
+  "dependencies": {
+    "google-auth-library": "11.4.1"
+  }
+}

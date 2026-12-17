@@ -1,0 +1,40 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+      args:
+        BOT_UID: "${BOT_UID:-1000}"
+    user: "${BOT_UID:-1000}:${BOT_UID:-1000}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 1m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SHEET_ID: "${SHEET_ID:?Set SHEET_ID}"
+      BOT_TOKEN_FILE: /run/secrets/telegram_token
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/google_credentials
+      BOT_STATE_DIR: /var/lib/novaskill
+    volumes:
+      - bot-state:/var/lib/novaskill
+    secrets:
+      - telegram_token
+      - google_credentials
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+# Compose mounts these files read-only. Use BOT_UID for their owner on the host.
+secrets:
+  telegram_token:
+    file: "${BOT_TOKEN_FILE:?Set BOT_TOKEN_FILE to a local file path}"
+  google_credentials:
+    file: "${GOOGLE_APPLICATION_CREDENTIALS:?Set GOOGLE_APPLICATION_CREDENTIALS to a local file path}"
+
+volumes:
+  bot-state:

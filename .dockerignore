@@ -1,0 +1,10 @@
+**
+!Dockerfile.bot
+!package.json
+!package-lock.json
+!bot/
+bot/*
+!bot/logic.js
+!bot/telegram.mjs
+!bot/sheets.mjs
+!bot/vps.mjs

@@ -1,4 +1,5 @@
 node_modules
+.venv/
 workbook/outputs/
 workbook/**/*.png
 *.xlsx

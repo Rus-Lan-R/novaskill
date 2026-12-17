@@ -51,8 +51,9 @@ start_bot() {
        [[ $(bot_status) == "$1 true 0" ]]; then
       # A duplicate poller can trigger a conflict after the first long poll.
       sleep 30
-      [[ $(bot_status) == "$1 true 0" ]]
-      return
+      # A bare return inside the EXIT trap can propagate the original deploy error.
+      [[ $(bot_status) == "$1 true 0" ]] || return 1
+      return 0
     fi
     sleep 1
   done
